@@ -16,6 +16,21 @@
 
 ---
 
+## 🤖 Use with Claude Code (Zero Setup!)
+
+**Just copy this file → paste to Claude → done.**
+
+1. Open [`claude-skill.md`](claude-skill.md) in this repo
+2. Copy the entire content
+3. Paste it into Claude Code
+4. Say: *"Generate today's AI news digest"*
+
+Claude will auto-install everything, ask your topic, and generate the report.
+
+> 💡 No Python? No problem. Claude handles all the setup.
+
+---
+
 ## 📖 Table of Contents
 
 - [What is News Digest?](#-what-is-news-digest)
