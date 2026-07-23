@@ -1,0 +1,216 @@
+# ============================================================
+# News Digest Configuration
+# ============================================================
+# Copy this to config.yaml and customize it for your needs.
+# See README.md for full documentation.
+# ============================================================
+
+# ---- Report Title ----
+topic_title: "AI 热点新闻日报"
+
+# ---- Topics & Keywords ----
+# Define what topics you want to track.
+# Items matching ANY keyword are included; items matching exclude are skipped.
+topics:
+  - name: "AI / Machine Learning"
+    keywords:
+      # LLMs & Foundation Models
+      - "LLM"
+      - "大模型"
+      - "GPT"
+      - "ChatGPT"
+      - "OpenAI"
+      - "Claude"
+      - "Anthropic"
+      - "Gemini"
+      - "DeepMind"
+      - "Llama"
+      - "Meta AI"
+      - "Mistral"
+      - "Grok"
+      - "xAI"
+      - "Qwen"
+      - "通义千问"
+      - "文心一言"
+      - "DeepSeek"
+      - "Kimi"
+      - "豆包"
+      - "百川"
+      - "智谱"
+      - "ChatGLM"
+      # Techniques
+      - "深度学习"
+      - "Deep Learning"
+      - "机器学习"
+      - "Machine Learning"
+      - "Transformer"
+      - "神经网络"
+      - "Neural Network"
+      - "自然语言处理"
+      - "NLP"
+      - "计算机视觉"
+      - "Computer Vision"
+      - "强化学习"
+      - "Reinforcement Learning"
+      - "生成式AI"
+      - "Generative AI"
+      - "AIGC"
+      - "多模态"
+      - "Multimodal"
+      - "扩散模型"
+      - "Diffusion"
+      - "AI Agent"
+      - "智能体"
+      - "RAG"
+      - "检索增强生成"
+      - "向量数据库"
+      - "微调"
+      - "Fine-tuning"
+      - "推理"
+      - "Reasoning"
+      # Applications
+      - "自动驾驶"
+      - "机器人"
+      - "人形机器人"
+      - "AI芯片"
+      - "GPU"
+      - "AI编程"
+      - "Copilot"
+      - "AI搜索"
+      - "AI视频"
+      - "Sora"
+      - "可灵"
+      - "Midjourney"
+      - "AI安全"
+      # Companies
+      - "NVIDIA"
+      - "Intel"
+      - "AMD"
+      - "百度"
+      - "阿里"
+      - "腾讯"
+      - "字节跳动"
+      - "华为"
+      - "商汤"
+      # Concepts
+      - "AGI"
+      - "通用人工智能"
+      - "开源"
+      - "Open Source"
+      - "具身智能"
+      - "提示词"
+      - "Token"
+      - "幻觉"
+      - "Alignment"
+    exclude:
+      - "AI girlfriend"
+      - "AI generated porn"
+
+# ---- Sources ----
+# Enable/disable and configure each news source.
+sources:
+  github:
+    enabled: true
+    max_items: 25
+
+  hackernews:
+    enabled: true
+    max_items: 20
+    top_stories_count: 30
+
+  reddit:
+    enabled: false
+    subreddits:
+      - "artificial"
+      - "MachineLearning"
+      - "LocalLLaMA"
+      - "singularity"
+      - "OpenAI"
+    max_items_per_sub: 10
+
+  arxiv:
+    enabled: true
+    categories:
+      - "cs.AI"
+      - "cs.CL"
+      - "cs.CV"
+      - "cs.LG"
+    max_items: 25
+
+  rss_feeds:
+    enabled: true
+    feeds:
+      - name: "36氪"
+        url: "https://36kr.com/feed"
+        max_items: 25
+      - name: "量子位"
+        url: "https://www.qbitai.com/feed"
+        max_items: 25
+      - name: "机器之心"
+        url: "https://www.jiqizhixin.com/rss"
+        max_items: 20
+      # Add any RSS feed here for any topic:
+      # - name: "TechCrunch"
+      #   url: "https://techcrunch.com/feed/"
+      #   max_items: 15
+
+  youtube:
+    enabled: true
+    channels:
+      - name: "Two Minute Papers"
+        channel_id: "UCbfYPyITQ-7l4upoX8nvctg"
+      - name: "Yannic Kilcher"
+        channel_id: "UCZHmQk67mSJgfCCTn7xBfew"
+      - name: "Robert Miles (AI Safety)"
+        channel_id: "UCLB7AzTwc6VFZrBsO2ucBMg"
+    max_videos_per_channel: 5
+
+  google_news:
+    enabled: true
+    queries:
+      - query: "artificial intelligence"
+        language: "en"
+        region: "US"
+      - query: "人工智能 AI 大模型"
+        language: "zh-CN"
+        region: "CN"
+    max_items_per_query: 15
+
+# ---- Outputs ----
+outputs:
+  excel:
+    enabled: true
+    output_dir: "./output"
+    filename_template: "NewsDigest_{date}.xlsx"
+
+  feishu:
+    enabled: false
+    # Credentials loaded from .env file:
+    # FEISHU_APP_ID, FEISHU_APP_SECRET, FEISHU_RECEIVE_ID, FEISHU_RECEIVE_TYPE
+
+  console:
+    enabled: true
+
+# ---- Proxy (optional, for sources blocked in China) ----
+proxy:
+  enabled: false
+  http: "http://127.0.0.1:7890"
+  https: "http://127.0.0.1:7890"
+
+# ---- Scraping Settings ----
+scraping:
+  request_timeout: 15
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36"
+  retry_count: 1
+  retry_delay: 2.0
+  rate_limit_delay: 0.5
+
+# ---- Content Filtering ----
+filtering:
+  max_age_days: 3
+  min_title_length: 6
+  deduplication: true
+
+# ---- Logging ----
+logging:
+  level: "INFO"
