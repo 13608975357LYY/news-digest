@@ -1,0 +1,90 @@
+topic_title: "电影圈热点周报"
+
+topics:
+  - name: "电影资讯"
+    keywords:
+      - "电影票房"
+      - "新片上映"
+      - "导演新作"
+      - "电影节"
+      - "戛纳"
+      - "威尼斯电影节"
+      - "柏林电影节"
+      - "奥斯卡"
+      - "金鸡奖"
+      - "金马奖"
+      - "票房冠军"
+      - "口碑爆款"
+      - "暑期档"
+      - "春节档"
+      - "国庆档"
+      - "贺岁档"
+      - "好莱坞"
+      - "国产电影"
+      - "文艺片"
+      - "纪录片"
+      - "动画电影"
+      - "科幻电影"
+      - "悬疑片"
+      - "导演剪辑版"
+      - "电影预告"
+      - "豆瓣评分"
+      - "IMDb"
+      - "流媒体"
+      - "Netflix"
+      - "Disney+"
+      - "张艺谋"
+      - "贾樟柯"
+      - "陈凯歌"
+      - "诺兰"
+      - "姜文"
+
+sources:
+  github:
+    enabled: false
+  hackernews:
+    enabled: false
+  reddit:
+    enabled: false
+  arxiv:
+    enabled: false
+  rss_feeds:
+    enabled: true
+    feeds:
+      - name: "豆瓣电影"
+        url: "https://movie.douban.com/feed/review/movie"
+        max_items: 20
+      - name: "时光网"
+        url: "https://rss.mtime.com/"
+        max_items: 20
+      - name: "1905电影网"
+        url: "https://www.1905.com/rss/news.xml"
+        max_items: 20
+  youtube:
+    enabled: true
+    max_items: 15
+  google_news:
+    enabled: true
+    max_items: 25
+    queries:
+      - query: "电影票房 新片上映"
+        language: "zh-CN"
+        region: "CN"
+      - query: "movie box office release"
+        language: "en"
+        region: "US"
+  xiaohongshu:
+    enabled: false
+
+outputs:
+  excel:
+    enabled: true
+    output_dir: "./output"
+  feishu:
+    enabled: true
+  console:
+    enabled: true
+
+filtering:
+  max_age_days: 7
+  deduplication: true

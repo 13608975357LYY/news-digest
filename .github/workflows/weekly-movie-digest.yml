@@ -1,0 +1,39 @@
+name: 周一电影圈新闻自动推送
+
+on:
+  schedule:
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+
+      - name: 生成电影日报并推送飞书
+        env:
+          FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
+          FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
+          FEISHU_RECEIVE_ID: ${{ secrets.FEISHU_RECEIVE_ID }}
+          FEISHU_RECEIVE_TYPE: ${{ secrets.FEISHU_RECEIVE_TYPE }}
+        run: python main.py --config config_movie.yaml
+
+      - name: 上传 Excel 存档
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 电影周报-${{ github.run_id }}
+          path: output/*.xlsx
+          retention-days: 30
