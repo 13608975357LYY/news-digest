@@ -40,6 +40,12 @@ Desktop.ini
 config.yaml
 !templates/config.example.yaml
 
+# Xiaohongshu scraper artifacts
+xhs_cookies.json
+xhs_result.json
+xhs_scraper/xhs_cookies.json
+xhs_scraper/xhs_result.json
+
 # Test artifacts
 .pytest_cache/
 .coverage

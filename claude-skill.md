@@ -1,6 +1,6 @@
 ---
 name: news-digest
-description: Generate daily news digests on any topic from 7+ platforms — Excel reports + Feishu push. Zero code, just tell Claude what topic you want.
+description: Generate daily news digests on any topic from 8+ platforms (incl. Xiaohongshu) — Excel reports + Feishu push. Zero code.
 ---
 
 # 📰 News Digest — AI-Powered Daily News Reports
@@ -16,23 +16,28 @@ cd news-digest
 pip install -r requirements.txt
 ```
 
+> If the user wants Xiaohongshu (小红书) as a source, also ensure Node.js >= 18 is installed.
+
 ## Every Time User Wants a Digest
 
-1. Ask the user: **"What topic do you want to track today?"**
+1. Ask the user: **"What topic do you want to track today?"** Also ask: **"Do you want to include Xiaohongshu (小红书) hot posts?"**
 
 2. Based on their answer, generate a `config.yaml` with appropriate keywords. Examples:
    - AI: keywords like "LLM", "GPT", "深度学习", "大模型"
    - Finance: keywords like "Bitcoin", "stock market", "S&P 500", "crypto"
    - Gaming: keywords like "Nintendo", "PlayStation", "Elden Ring", "Unreal Engine"
+   - Xiaohongshu: keywords like "AI工具", "好物推荐", "数码测评", "美妆"
    - Any topic: brainstorm 15-30 relevant keywords in English + Chinese
 
 3. Write the config to `config.yaml` in the project directory.
 
-4. Run: `python main.py`
+4. **If Xiaohongshu is enabled (first run)**: A Chrome window opens for login. Tell user to scan QR code. Cookies saved for future runs.
 
-5. Report results:
+5. Run: `python main.py`
+
+6. Report results:
    - How many items collected
-   - Which platforms contributed
+   - Which platforms contributed (includes 小红书 likes/comments stats)
    - Where the Excel file is saved
    - Offer to push to Feishu if they want
 
@@ -82,6 +87,7 @@ sources:
         max_items: 25
   youtube: { enabled: true, max_items: 25 }
   google_news: { enabled: true, max_items: 25 }
+  xiaohongshu: { enabled: false, max_items: 20, keywords: [] }
 
 outputs:
   excel: { enabled: true, output_dir: "./output" }

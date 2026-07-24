@@ -8,6 +8,7 @@ from news_digest.sources.arxiv import ArxivSource
 from news_digest.sources.rss_feed import RSSFeedSource
 from news_digest.sources.youtube_rss import YouTubeSource
 from news_digest.sources.google_news import GoogleNewsSource
+from news_digest.sources.xiaohongshu import XiaohongshuSource
 
 ALL_SOURCES = [
     GitHubTrendingSource,
@@ -17,6 +18,7 @@ ALL_SOURCES = [
     RSSFeedSource,
     YouTubeSource,
     GoogleNewsSource,
+    XiaohongshuSource,
 ]
 
 

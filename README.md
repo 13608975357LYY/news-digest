@@ -3,7 +3,7 @@
   <p align="center">
     <strong>Config-driven daily news digests on any topic</strong>
     <br />
-    Excel reports + Feishu/Lark bot · 7+ sources · zero code changes
+    Excel reports + Feishu/Lark bot · 8+ sources (incl. 小红书) · zero code changes
   </p>
 </p>
 
@@ -69,7 +69,7 @@ Claude will auto-install everything, ask your topic, and generate the report.
 ### Key Features
 
 - 🔧 **Zero code changes** — everything controlled via `config.yaml`
-- 🌍 **7+ integrated sources** — GitHub, Hacker News, Reddit, arXiv, RSS, YouTube, Google News
+- 🌍 **8+ integrated sources** — GitHub, Hacker News, Reddit, arXiv, RSS, YouTube, Google News, 小红书
 - 🔌 **Plugin architecture** — add custom sources/outputs in minutes
 - 🌐 **Proxy support** — built-in HTTP proxy for region-blocked sources
 - 📦 **Minimal deps** — `requests`, `beautifulsoup4`, `openpyxl`, `feedparser`, `pyyaml`
@@ -209,6 +209,7 @@ See [`templates/config.example.yaml`](templates/config.example.yaml) for every o
 | **RSS Feeds** | `rss_feeds` | RSS/Atom | News sites, blogs | Depends |
 | **YouTube** | `youtube` | RSS per channel | Video content | Yes (China) |
 | **Google News** | `google_news` | RSS search | Aggregated news | Yes (China) |
+| **小红书** | `xiaohongshu` | Puppeteer/API | 社交媒体热点 | Node.js required |
 
 ### RSS Feeds — the most flexible source
 
@@ -252,6 +253,27 @@ sources:
         channel_id: "UC2Xd-TjJ68aLqgR6eYB5o5Q"
     max_videos_per_channel: 5
 ```
+
+### 小红书 (Xiaohongshu) — search trending posts
+
+Requires **Node.js >= 18** (for Puppeteer-based scraping). Your cookies are saved locally after first login.
+
+```yaml
+sources:
+  xiaohongshu:
+    enabled: true
+    max_items: 20
+    page_size: 20
+    max_pages: 2
+    keywords:
+      - "AI工具"
+      - "大模型"
+      - "AI绘画"
+```
+
+**First run**: A Chrome window opens for Xiaohongshu login (scan QR code). Cookies are saved to `xhs_cookies.json` and reused automatically. Subsequent runs are headless — no login needed.
+
+> 💡 Xiaohongshu returns likes, collects, comments, and shares for each post — great for tracking hot topics!
 
 ---
 
@@ -481,7 +503,8 @@ news-digest/
 │   │   ├── arxiv.py            # arXiv OAI-PMH API
 │   │   ├── rss_feed.py         # Generic RSS/Atom reader
 │   │   ├── youtube_rss.py      # YouTube channel RSS
-│   │   └── google_news.py      # Google News RSS search
+│   │   ├── google_news.py      # Google News RSS search
+│   │   └── xiaohongshu.py      # 小红书 search scraper
 │   │
 │   ├── outputs/                # Output plugins
 │   │   ├── __init__.py
@@ -497,6 +520,9 @@ news-digest/
 │
 ├── templates/
 │   └── config.example.yaml     # Annotated config with all options
+│
+├── xhs_scraper/                # 小红书 Node.js scraper
+│   └── search_xhs.js           # Puppeteer-based search helper
 │
 └── output/                     # Generated Excel reports
     └── .gitkeep
